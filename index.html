@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Assignments</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            height: 65px;
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            background: #111827;
+            border-bottom: 1px solid #263449;
+        }
+
+        .header h2 {
+            font-size: 21px;
+            color: #60a5fa;
+        }
+
+        .container {
+            display: flex;
+            height: calc(100vh - 65px);
+        }
+
+        .sidebar {
+            width: 250px;
+            min-width: 220px;
+            background: #111827;
+            padding: 20px 12px;
+            overflow-y: auto;
+            border-right: 1px solid #263449;
+        }
+
+        .sidebar h3 {
+            font-size: 12px;
+            color: #94a3b8;
+            margin: 5px 12px 15px;
+            letter-spacing: 1.5px;
+        }
+
+        .assignment {
+            display: block;
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 7px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .assignment:hover {
+            background: #1e293b;
+            color: white;
+            border-color: #334155;
+        }
+
+        .assignment.active {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            background: #0f172a;
+        }
+
+        .toolbar {
+            height: 55px;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            background: #172033;
+            border-bottom: 1px solid #263449;
+        }
+
+        .toolbar span {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .toolbar button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        .toolbar button:hover {
+            background: #1d4ed8;
+        }
+
+        iframe {
+            width: 100%;
+            flex: 1;
+            border: none;
+            background: white;
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                width: 135px;
+                min-width: 135px;
+                padding: 12px 7px;
+            }
+
+            .assignment {
+                font-size: 12px;
+                padding: 12px 8px;
+            }
+
+            .header {
+                padding: 0 12px;
+            }
+
+            .toolbar {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>⚡ My Assignment Dashboard</h2>
+    </div>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h3>ALL ASSIGNMENTS</h3>
+
+            <a href="../Assignment1/Assignment1.html"
+               class="assignment"
+               target="MAP">📁 Assignment 1</a>
+
+            <a href="../Assignment2/Assignment2.html"
+               class="assignment"
+               target="MAP">📁 Assignment 2</a>
+
+            <a href="../Assignment3/Assignment3.html"
+               class="assignment"
+               target="MAP">📁 Assignment 3</a>
+
+            <a href="../Assignment4/Assignment4.html"
+               class="assignment"
+               target="MAP">📁 Assignment 4</a>
+
+            <a href="../Assignment5/Assignment5.html"
+               class="assignment"
+               target="MAP">📁 Assignment 5</a>
+
+            <a href="../Assignment6/Assignment6.html"
+               class="assignment"
+               target="MAP">📁 Assignment 6</a>
+
+            <a href="../Assignment7/Assignment7.html"
+               class="assignment"
+               target="MAP">📁 Assignment 7</a>
+
+            <!-- Assignment 8 intentionally excluded -->
+
+            <a href="../Assignment9/Assignment9.html"
+               class="assignment"
+               target="MAP">📁 Assignment 9</a>
+
+            <a href="../Assignment10/login.html"
+               class="assignment"
+               target="MAP">📁 Assignment 10</a>
+
+            <a href="../Assignment11/Assignment11.html"
+               class="assignment"
+               target="MAP">📁 Assignment 11</a>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <div class="toolbar">
+                <span id="currentTitle">Select an Assignment</span>
+                <button onclick="reloadPage()">↻ Reload</button>
+            </div>
+
+            <iframe
+                src="about:blank"
+                name="MAP"
+                id="assignmentFrame">
+            </iframe>
+
+        </main>
+
+    </div>
+
+    <script>
+        const links = document.querySelectorAll(".assignment");
+        const title = document.getElementById("currentTitle");
+        const frame = document.getElementById("assignmentFrame");
+
+        links.forEach(link => {
+            link.addEventListener("click", function () {
+
+                links.forEach(item =>
+                    item.classList.remove("active")
+                );
+
+                this.classList.add("active");
+
+                title.textContent = this.textContent.trim();
+            });
+        });
+
+        function reloadPage() {
+            frame.contentWindow.location.reload();
+        }
+    </script>
+
+</body>
+</html>
